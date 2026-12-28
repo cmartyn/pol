@@ -171,6 +171,10 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
   # no house_effects lookup at all, publishing the unadjusted average while
   # every forecast displayed beside it was built from the adjusted one.
   test "the national environment is the house-effects-adjusted average, not the raw one" do
+    # The fixture poll ends 2026-07-28 and ages out of the averaging window, so
+    # read the average as of the fixture run's day rather than today.
+    travel_to Time.utc(2026, 8, 1, 16)
+
     HouseEffect.create!(model_run: model_runs(:model_run_one), pollster: pollsters(:delta_metrics),
                         effect_raw: 1.0, effect_shrunk: 1.0, residual_count: 5, applied: true)
 
