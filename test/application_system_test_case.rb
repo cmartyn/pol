@@ -1,4 +1,5 @@
 require "test_helper"
+require_relative "test_helpers/capybara_chrome_reset_patch"
 
 # The base class for the one test in this suite that drives a real browser.
 #

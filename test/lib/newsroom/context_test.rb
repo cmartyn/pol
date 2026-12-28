@@ -66,6 +66,10 @@ class Newsroom::ContextTest < ActiveSupport::TestCase
   end
 
   test "the national picture travels with every piece, and the House number never travels alone" do
+    # The fixture poll ends 2026-07-28 and ages out of the averaging window, so
+    # read the average as of the fixture run's day rather than today.
+    travel_to Time.utc(2026, 8, 1, 16)
+
     payload = Newsroom::Context.poll_reaction(race: @race, polls: @polls, model_run: @run)
     national = payload[:national]
 
@@ -99,6 +103,10 @@ class Newsroom::ContextTest < ActiveSupport::TestCase
   # would attribute the unadjusted number to "our average" while every race
   # forecast in the same piece was built from the adjusted one.
   test "the generic-ballot average subtracts applied house effects, like every other average on the site" do
+    # The fixture poll ends 2026-07-28 and ages out of the averaging window, so
+    # read the average as of the fixture run's day rather than today.
+    travel_to Time.utc(2026, 8, 1, 16)
+
     HouseEffect.create!(model_run: @run, pollster: pollsters(:delta_metrics),
                         effect_raw: 1.0, effect_shrunk: 1.0, residual_count: 5, applied: true)
 
